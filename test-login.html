@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .form-group { margin: 10px 0; }
+        label { display: block; margin-bottom: 5px; }
+        input, select { padding: 8px; width: 200px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+    </style>
+</head>
+<body>
+    <h1>Test Login</h1>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="role">Role:</label>
+            <select id="role" required>
+                <option value="">Choose role</option>
+                <option value="admin">Admin</option>
+                <option value="parent">Parent</option>
+                <option value="vendor">Vendor</option>
+            </select>
+        </div>
+        
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div id="result" class="result" style="display: none;">
+        <h3>Login Result:</h3>
+        <p id="resultText"></p>
+    </div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            console.log('Form submitted:', { email, password, role });
+            
+            if (!email || !password || !role) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Show result
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('resultText').innerHTML = `
+                <strong>Login Successful!</strong><br>
+                Email: ${email}<br>
+                Role: ${role}<br>
+                <button onclick="window.location.href='index.html'">Go to Main Portal</button>
+            `;
+        });
+    </script>
+</body>
+</html>

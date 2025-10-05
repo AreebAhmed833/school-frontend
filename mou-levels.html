@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOU Levels - School Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="mou-container">
+        <div class="mou-header">
+            <h1>MOU Levels</h1>
+            <p>Choose your preferred Memorandum of Understanding level</p>
+        </div>
+        
+        <div class="mou-cards">
+            <div class="mou-card normal-mou">
+                <div class="mou-card-header">
+                    <i class="fas fa-file-invoice"></i>
+                    <h2>Normal MOU</h2>
+                    <div class="price">Free</div>
+                </div>
+                <div class="mou-features">
+                    <h3>Features:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Basic bill amount generation</li>
+                        <li><i class="fas fa-check"></i> Transaction history</li>
+                        <li><i class="fas fa-check"></i> Wallet management</li>
+                        <li><i class="fas fa-check"></i> Basic spending controls</li>
+                        <li><i class="fas fa-check"></i> Standard reporting</li>
+                    </ul>
+                </div>
+                <div class="mou-limitations">
+                    <h4>Limitations:</h4>
+                    <ul>
+                        <li><i class="fas fa-times"></i> No detailed product breakdown</li>
+                        <li><i class="fas fa-times"></i> Limited control features</li>
+                        <li><i class="fas fa-times"></i> Basic analytics only</li>
+                    </ul>
+                </div>
+                <button class="mou-btn normal-btn" onclick="selectMOU('normal')">
+                    Select Normal MOU
+                </button>
+            </div>
+            
+            <div class="mou-card premium-mou">
+                <div class="mou-card-header">
+                    <i class="fas fa-crown"></i>
+                    <h2>Premium MOU</h2>
+                    <div class="price">$9.99/month</div>
+                </div>
+                <div class="mou-features">
+                    <h3>Features:</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Detailed product breakdown</li>
+                        <li><i class="fas fa-check"></i> Advanced spending controls</li>
+                        <li><i class="fas fa-check"></i> Real-time analytics</li>
+                        <li><i class="fas fa-check"></i> Custom spending categories</li>
+                        <li><i class="fas fa-check"></i> Advanced reporting</li>
+                        <li><i class="fas fa-check"></i> Priority support</li>
+                        <li><i class="fas fa-check"></i> API access</li>
+                    </ul>
+                </div>
+                <div class="mou-benefits">
+                    <h4>Benefits:</h4>
+                    <ul>
+                        <li><i class="fas fa-star"></i> Enhanced parental control</li>
+                        <li><i class="fas fa-star"></i> Detailed spending insights</li>
+                        <li><i class="fas fa-star"></i> Customizable limits</li>
+                    </ul>
+                </div>
+                <button class="mou-btn premium-btn" onclick="selectMOU('premium')">
+                    Select Premium MOU
+                </button>
+            </div>
+        </div>
+        
+        <div class="mou-comparison">
+            <h3>Feature Comparison</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Normal MOU</th>
+                        <th>Premium MOU</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Bill Amount Generation</td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Transaction History</td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Product Details</td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Advanced Controls</td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Real-time Analytics</td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Custom Categories</td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Priority Support</td>
+                        <td><i class="fas fa-times text-danger"></i></td>
+                        <td><i class="fas fa-check text-success"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function selectMOU(level) {
+            if (level === 'premium') {
+                if (confirm('Premium MOU requires payment. Continue to payment?')) {
+                    alert('Redirecting to payment gateway...');
+                    // In real implementation, redirect to payment gateway
+                }
+            } else {
+                alert('Normal MOU selected successfully!');
+                // In real implementation, update user's MOU level
+            }
+        }
+    </script>
+</body>
+</html>
